@@ -1,0 +1,39 @@
+name: Release
+
+# Publishes @paylodhq/daraja to npm when a GitHub Release is published.
+#
+# SETUP (one-time, before this works):
+#   1. Create an npm automation token and add it as the `NPM_TOKEN` repo secret.
+#   2. Ensure package.json `version` matches the release tag (e.g. v0.1.0 -> 0.1.0).
+#
+# This is a stub: no secrets are committed. It is a no-op until NPM_TOKEN is set.
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # enables npm provenance
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Publish to npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
