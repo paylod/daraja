@@ -1,16 +1,16 @@
 <div align="center">
 
-# `@paylodhq/daraja`
+# `@paylod/daraja`
 
 **The Daraja (M-Pesa) SDK that turns ~800 lines of plumbing into ~8.**
 
 Tiny, fully typed, runtime-agnostic client for Safaricom's Daraja API. Automatic OAuth,
 decoded errors, and a callback parser that flattens M-Pesa's ugliest payload for you.
 
-[![npm](https://img.shields.io/npm/v/@paylodhq/daraja?color=cb0000)](https://www.npmjs.com/package/@paylodhq/daraja)
-[![CI](https://github.com/paylodhq/daraja/actions/workflows/ci.yml/badge.svg)](https://github.com/paylodhq/daraja/actions/workflows/ci.yml)
-[![license](https://img.shields.io/npm/l/@paylodhq/daraja?color=00a651)](./LICENSE)
-[![types](https://img.shields.io/npm/types/@paylodhq/daraja)](./src/index.ts)
+[![npm](https://img.shields.io/npm/v/@paylod/daraja?color=cb0000)](https://www.npmjs.com/package/@paylod/daraja)
+[![CI](https://github.com/paylod/daraja/actions/workflows/ci.yml/badge.svg)](https://github.com/paylod/daraja/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/@paylod/daraja?color=00a651)](./LICENSE)
+[![types](https://img.shields.io/npm/types/@paylod/daraja)](./src/index.ts)
 [![runtime](https://img.shields.io/badge/runtime-Node%2018%2B%20·%20Deno%20·%20Bun%20·%20Edge-informational)](#runtime-support)
 
 </div>
@@ -27,7 +27,7 @@ decode a nested `CallbackMetadata.Item[]` array where `2001` cryptically means *
 That's hundreds of lines before you take a single shilling. This SDK is that, done once, tested, and typed:
 
 ```ts
-import { Daraja } from "@paylodhq/daraja";
+import { Daraja } from "@paylod/daraja";
 
 const daraja = new Daraja({ consumerKey, consumerSecret, environment: "sandbox", shortcode, passkey });
 
@@ -46,8 +46,8 @@ No manual token fetching. No timestamp math. No field-name landmines.
 ## Install
 
 ```bash
-npm i @paylodhq/daraja
-# or: pnpm add @paylodhq/daraja · yarn add @paylodhq/daraja · bun add @paylodhq/daraja
+npm i @paylod/daraja
+# or: pnpm add @paylod/daraja · yarn add @paylod/daraja · bun add @paylod/daraja
 ```
 
 Requires **Node 18+** (or Deno / Bun / an edge runtime). Zero runtime dependencies.
@@ -69,7 +69,7 @@ Requires **Node 18+** (or Deno / Bun / an edge runtime). Zero runtime dependenci
 
 The 🔜 initiator-credential APIs share an RSA `SecurityCredential` flow and an async
 `ResultURL` receiver. Their typed request builders already ship (`src/initiator.ts`); the
-live calls land in a future release. [Follow along →](https://github.com/paylodhq/daraja/issues)
+live calls land in a future release. [Follow along →](https://github.com/paylod/daraja/issues)
 
 ## Parsing the callback
 
@@ -78,7 +78,7 @@ Daraja POSTs the real payment result to your `callbackUrl` as a deeply nested en
 callbacks (which omit the metadata entirely):
 
 ```ts
-import { parseStkCallback } from "@paylodhq/daraja";
+import { parseStkCallback } from "@paylod/daraja";
 
 app.post("/callback", (req, res) => {
   const result = parseStkCallback(req.body);
@@ -101,7 +101,7 @@ Every failure is a `DarajaError` — inspect it, don't parse strings. Result cod
 decoded into human + customer-facing messages:
 
 ```ts
-import { Daraja, DarajaError, decodeResultCode } from "@paylodhq/daraja";
+import { Daraja, DarajaError, decodeResultCode } from "@paylod/daraja";
 
 try {
   await daraja.stkPush({ /* ... */ });
@@ -175,4 +175,4 @@ Issues and PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) and our
 
 ## License
 
-[MIT](./LICENSE) © 2026 paylodhq / Moses Mrima
+[MIT](./LICENSE) © 2026 paylod / Moses Mrima

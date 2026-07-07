@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes @paylodhq/daraja to npm when a GitHub Release is published.
+# Publishes @paylod/daraja to npm when a GitHub Release is published.
 #
 # SETUP (one-time, before this works):
 #   1. Create an npm automation token and add it as the `NPM_TOKEN` repo secret.

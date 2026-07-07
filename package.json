@@ -1,5 +1,5 @@
 {
-  "name": "@paylodhq/daraja",
+  "name": "@paylod/daraja",
   "version": "0.1.0",
   "description": "Tiny, typed, runtime-agnostic SDK for Safaricom's Daraja (M-Pesa) API. STK Push, STK Query, Dynamic QR, C2B and decoded errors — with automatic OAuth.",
   "keywords": [
@@ -15,14 +15,14 @@
     "typescript"
   ],
   "license": "MIT",
-  "author": "paylodhq (Moses Mrima) <hello@paylod.dev>",
-  "homepage": "https://github.com/paylodhq/daraja#readme",
+  "author": "paylod (Moses Mrima) <hello@paylod.dev>",
+  "homepage": "https://github.com/paylod/daraja#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/paylodhq/daraja.git"
+    "url": "git+https://github.com/paylod/daraja.git"
   },
   "bugs": {
-    "url": "https://github.com/paylodhq/daraja/issues"
+    "url": "https://github.com/paylod/daraja/issues"
   },
   "type": "module",
   "main": "./dist/index.cjs",

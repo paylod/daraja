@@ -1,4 +1,4 @@
-# Contributing to @paylodhq/daraja
+# Contributing to @paylod/daraja
 
 Thanks for helping make Daraja integrations less painful for everyone. 🙏
 
@@ -8,7 +8,7 @@ issues, bug reports, and pull requests.
 ## Getting started
 
 ```bash
-git clone https://github.com/paylodhq/daraja.git
+git clone https://github.com/paylod/daraja.git
 cd daraja
 npm install
 npm test

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { postJson, getWithAuth, type HttpContext } from "../src/http.js";
 import { DarajaError } from "../src/errors.js";
 import { comingSoon } from "../src/initiator.js";

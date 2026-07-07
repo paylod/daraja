@@ -11,7 +11,7 @@
  * deliberately NOT implemented in v1 — `securityCredential` is taken as a pre-computed
  * string, and the live callers throw a clear "coming soon" error.
  *
- * Track progress: https://github.com/paylodhq/daraja/issues
+ * Track progress: https://github.com/paylod/daraja/issues
  */
 
 import { DarajaError } from "./errors.js";
@@ -77,7 +77,7 @@ export function buildAccountBalanceBody(p: AccountBalanceParams): Record<string,
 /** Thrown by the not-yet-implemented initiator-credential live calls. */
 export function comingSoon(feature: string): never {
   throw new DarajaError(
-    `${feature} is coming soon. It needs the RSA SecurityCredential flow + an async ResultURL receiver. Follow https://github.com/paylodhq/daraja/issues`,
+    `${feature} is coming soon. It needs the RSA SecurityCredential flow + an async ResultURL receiver. Follow https://github.com/paylod/daraja/issues`,
     { code: "NOT_IMPLEMENTED" },
   );
 }

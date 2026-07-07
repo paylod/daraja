@@ -1,8 +1,8 @@
 /**
- * @paylodhq/daraja — a tiny, typed, runtime-agnostic SDK for Safaricom's Daraja (M-Pesa) API.
+ * @paylod/daraja — a tiny, typed, runtime-agnostic SDK for Safaricom's Daraja (M-Pesa) API.
  *
  * ```ts
- * import { Daraja } from "@paylodhq/daraja";
+ * import { Daraja } from "@paylod/daraja";
  *
  * const daraja = new Daraja({ consumerKey, consumerSecret, environment: "sandbox", shortcode, passkey });
  * const res = await daraja.stkPush({
