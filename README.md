@@ -29,7 +29,14 @@ That's hundreds of lines before you take a single shilling. This SDK is that, do
 ```ts
 import { Daraja } from "@paylod/daraja";
 
-const daraja = new Daraja({ consumerKey, consumerSecret, environment: "sandbox", shortcode, passkey });
+// Credentials come from the environment — never hard-code them.
+const daraja = new Daraja({
+  consumerKey: process.env.DARAJA_CONSUMER_KEY!,
+  consumerSecret: process.env.DARAJA_CONSUMER_SECRET!,
+  shortcode: process.env.DARAJA_SHORTCODE,
+  passkey: process.env.DARAJA_PASSKEY,
+  environment: "sandbox",
+});
 
 const res = await daraja.stkPush({
   amount: 10,
@@ -140,14 +147,21 @@ phoneNumber: "254708374149"
 
 ```ts
 new Daraja({
-  consumerKey,             // required
-  consumerSecret,          // required
+  consumerKey: process.env.DARAJA_CONSUMER_KEY!,     // required
+  consumerSecret: process.env.DARAJA_CONSUMER_SECRET!, // required
   environment: "sandbox",  // "sandbox" (default) | "production"
-  shortcode: "174379",     // default shortcode (overridable per call)
-  passkey,                 // required for STK
+  shortcode: process.env.DARAJA_SHORTCODE,           // default shortcode (overridable per call)
+  passkey: process.env.DARAJA_PASSKEY,               // required for STK
   timeoutMs: 30000,        // per-request timeout (default 30s)
   fetch: customFetch,      // inject your own fetch (proxy, retries, tests)
 });
+```
+
+Keep credentials in the environment, not in source. Copy [`.env.example`](./.env.example)
+to `.env`, then load it however you like — Node 18+ has a built-in flag, no dependency needed:
+
+```bash
+node --env-file=.env your-script.js
 ```
 
 ## Runtime support
